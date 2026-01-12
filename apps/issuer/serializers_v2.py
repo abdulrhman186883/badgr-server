@@ -16,6 +16,7 @@ from entity.serializers import (
     BaseSerializerV2,
 )
 from issuer.models import (
+    Area,
     Issuer,
     IssuerStaff,
     BadgeClass,
@@ -220,7 +221,12 @@ class BadgeClassSerializerV2(DetailSerializerV2, OriginalJsonSerializerMixin):
     tags = serializers.ListField(
         child=StripTagsCharField(max_length=254), source="tag_items", required=False
     )
-
+    areas = serializers.SlugRelatedField(
+        many=True,
+        slug_field='name',
+        queryset=Area.objects.all(),
+        required=False
+    )
     expiration = serializers.IntegerField(
         required=False,
         allow_null=True,

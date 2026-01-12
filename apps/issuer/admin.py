@@ -15,6 +15,7 @@ from .models import (
     ImportedBadgeAssertionExtension,
     Issuer,
     BadgeClass,
+    Area,
     BadgeInstance,
     BadgeInstanceEvidence,
     BadgeClassAlignment,
@@ -408,11 +409,13 @@ class BadgeClassAdmin(DjangoObjectActions, ModelAdmin):
                     "expiration",
                     "copy_permissions",
                     "course_url",
+                    "areas",
                 )
             },
         ),
         ("JSON", {"fields": ("old_json", "criteria")}),
     )
+    filter_horizontal = ("areas",)
     inlines = [
         BadgeClassTagInline,
         BadgeClassAlignmentInline,
@@ -823,3 +826,8 @@ class BadgeClassNetworkShareAdmin(ModelAdmin):
 
 
 badgr_admin.register(BadgeClassNetworkShare, BadgeClassNetworkShareAdmin)
+
+class AreaAdmin(admin.ModelAdmin):
+    list_display = ("name",)
+
+badgr_admin.register(Area, AreaAdmin)

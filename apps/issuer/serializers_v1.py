@@ -39,6 +39,7 @@ from .models import (
     RECIPIENT_TYPE_EMAIL,
     RECIPIENT_TYPE_ID,
     RECIPIENT_TYPE_URL,
+    Area,
     BadgeClass,
     BadgeClassExtension,
     BadgeClassNetworkShare,
@@ -479,9 +480,22 @@ class BadgeClassSerializerV1(
         many=True, source="alignment_items", required=False
     )
     tags = serializers.ListField(
+
         child=StripTagsCharField(max_length=254), source="tag_items", required=False
+
     )
 
+    areas = serializers.SlugRelatedField(
+
+        many=True,
+
+        slug_field='name',
+
+        queryset=Area.objects.all(),
+
+        required=False
+
+    )
     extensions = serializers.DictField(
         source="extension_items", required=False, validators=[BadgeExtensionValidator()]
     )

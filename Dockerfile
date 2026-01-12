@@ -97,6 +97,7 @@ RUN npm install -g mjml@${MJML_VERSION}
 RUN date +"%d.%m.%y %T" > timestamp && chown python:python timestamp
 
 USER 999
-
+COPY entrypoint.dev.sh /badgr_server/entrypoint.dev.sh
+RUN chmod +x /badgr_server/entrypoint.dev.sh
 ENV PATH="/badgr_server/venv/bin:$PATH"
 ENTRYPOINT ["./entrypoint.sh"]

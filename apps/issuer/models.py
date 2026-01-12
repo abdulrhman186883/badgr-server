@@ -224,7 +224,15 @@ class BaseOpenBadgeExtension(cachemodel.CacheModel):
     class Meta:
         abstract = True
 
+class Area(models.Model):
+    name = models.CharField(max_length=255, unique=True)
 
+    class Meta:
+        verbose_name = "Area"
+        verbose_name_plural = "Areas"
+
+    def __str__(self):
+        return self.name
 class Issuer(
     ResizeUploadedImage,
     ScrubUploadedSvgImage,
@@ -971,7 +979,6 @@ class IssuerStaffRequest(BaseVersionedEntity):
         self.status = self.Status.REVOKED
         self.save()
 
-
 class BadgeClass(
     ResizeUploadedImage,
     ScrubUploadedSvgImage,
@@ -1001,6 +1008,7 @@ class BadgeClass(
         null=False,
         on_delete=models.CASCADE,
         related_name="badgeclasses",
+        verbose_name="Bereich"
     )
 
     # slug has been deprecated for now, but preserve existing values
@@ -1015,7 +1023,7 @@ class BadgeClass(
     image_preview = models.FileField(upload_to="uploads/badges", blank=True, null=True)
     description = models.TextField(blank=True, null=True, default=None)
 
-    # TODO: criteria_url and criteria_text are deprecated and should be removed once the migration to the criteria field was done
+    # TODO: criteria_url and criteria_text are deprecated
     criteria_url = models.CharField(max_length=254, blank=True, null=True, default=None)
     criteria_text = models.TextField(blank=True, null=True)
     course_url = models.CharField(max_length=255, blank=True, null=True, default=None)
@@ -1052,6 +1060,9 @@ class BadgeClass(
     cached = SlugOrJsonIdCacheModelManager(
         slug_kwarg_name="entity_id", slug_field_name="entity_id"
     )
+
+    # This is the "Area" tag field we are adding
+    areas = models.ManyToManyField(Area, blank=True, related_name="badgeclasses",verbose_name="Bereich")
 
     class Meta:
         verbose_name_plural = "Badge classes"
